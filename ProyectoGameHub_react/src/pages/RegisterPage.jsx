@@ -16,7 +16,7 @@ export default function RegisterPage() {
   };
   return <section className="container py-5" style={{ maxWidth: 520 }}>
     <h1 className="h2">Crear cuenta</h1>
-    <form onSubmit={submit} className="card card-body mt-3" noValidate>
+    <form onSubmit={submit} className="card card-body mt-3">
       <label className="form-label" htmlFor="registro-nombre">Nombre completo</label>
       <input id="registro-nombre" className="form-control mb-3" required value={form.nombre} onChange={update("nombre")} />
       <label className="form-label" htmlFor="registro-email">Correo</label>

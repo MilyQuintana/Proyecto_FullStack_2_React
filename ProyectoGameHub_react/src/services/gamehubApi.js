@@ -12,7 +12,12 @@ async function request(path, { token, ...options } = {}) {
   });
   if (response.status === 204) return null;
   const body = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(body?.error || body?.message || "No fue posible completar la solicitud.");
+  if (!response.ok) {
+    const detalles = body?.detalles && typeof body.detalles === "object"
+      ? Object.entries(body.detalles).map(([campo, mensaje]) => `${campo}: ${mensaje}`).join(" ")
+      : "";
+    throw new Error(detalles || body?.error || body?.message || "No fue posible completar la solicitud.");
+  }
   return body;
 }
 
