@@ -24,7 +24,7 @@ export default function RegisterPage() {
       <label className="form-label" htmlFor="registro-telefono">Teléfono</label>
       <input id="registro-telefono" type="tel" className="form-control mb-3" value={form.telefono} onChange={update("telefono")} />
       <label className="form-label" htmlFor="registro-password">Contraseña</label>
-      <input id="registro-password" type="password" minLength="8" className="form-control mb-3" required value={form.password} onChange={update("password")} />
+      <input id="registro-password" type="password" minLength="8" autoComplete="new-password" className="form-control mb-3" required value={form.password} onChange={update("password")} />
       {error && <p className="alert alert-danger" role="alert">{error}</p>}
       <button className="btn btn-primary" disabled={sending}>{sending ? "Creando..." : "Crear cuenta"}</button>
       <p className="mt-3 mb-0">¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></p>

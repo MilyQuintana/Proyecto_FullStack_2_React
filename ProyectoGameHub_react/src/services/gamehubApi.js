@@ -1,4 +1,5 @@
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080/api/v1").replace(/\/$/, "");
+const normalizedEmail = (email) => email.trim().toLowerCase();
 
 async function request(path, { token, ...options } = {}) {
   const response = await fetch(`${API_URL}${path}`, {
@@ -40,8 +41,8 @@ export const gamehubApi = {
   },
   producto: (id) => request(`/productos/${id}`).then(toProduct),
   categorias: () => request("/categorias"),
-  login: (email, password) => request("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
-  registro: (nombre, email, password, telefono, direccion) => request("/auth/register", { method: "POST", body: JSON.stringify({ nombre, email, password, telefono, direccion }) }),
+  login: (email, password) => request("/auth/login", { method: "POST", body: JSON.stringify({ email: normalizedEmail(email), password }) }),
+  registro: (nombre, email, password, telefono, direccion) => request("/auth/register", { method: "POST", body: JSON.stringify({ nombre: nombre.trim(), email: normalizedEmail(email), password, telefono: telefono?.trim() || null, direccion }) }),
   crearBoleta: (items, token, codigoCupon) => request("/boletas", { method: "POST", token, body: JSON.stringify({ items, codigoCupon: codigoCupon || null }) }),
   crearCupon: (cupon, token) => request("/cupones", {method: "POST", token, body: JSON.stringify(cupon),}),
   cupones: (token) => request("/cupones", { token }),
